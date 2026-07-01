@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Styfferson Castro Hernández — Portafolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0f1117; --surface: #131a14; --surface2: #1a2b1c;
+      --accent: #107c10; --accent2: #52b043; --text: #e8eaf6; --muted: #8892a4; --radius: 14px;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* NAV */
+    @keyframes nav-pulse {
+      0%, 100% { box-shadow: 0 0 8px rgba(82,176,67,0.2), 0 2px 12px rgba(82,176,67,0.1); border-color: rgba(16,124,16,0.2); }
+      50% { box-shadow: 0 0 20px rgba(82,176,67,0.45), 0 2px 18px rgba(82,176,67,0.25); border-color: rgba(82,176,67,0.5); }
+    }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(15,17,23,0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(16,124,16,0.2);
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem; padding: 0.8rem 2rem;
+      animation: nav-pulse 3s ease-in-out infinite;
+    }
+    nav:hover { animation: none; border-color: #7dd870; box-shadow: 0 0 32px rgba(82,176,67,0.6), 0 2px 20px rgba(82,176,67,0.3); }
+    nav a { color: #ffffff; text-decoration: none; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s, text-shadow 0.2s; text-shadow: 0 0 8px rgba(255,255,255,0.6), 0 0 16px rgba(82,176,67,0.4); }
+    nav a:hover { color: var(--accent2); text-shadow: 0 0 10px rgba(82,176,67,0.7); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem 4rem;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(16,124,16,0.18) 0%, transparent 70%);
+    }
+    .avatar-wrap { position: relative; width: 160px; height: 160px; margin-bottom: -0.5rem; }
+    .avatar-wrap::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); z-index: 0; animation: pulse-glow 3s ease-in-out infinite; }
+    .avatar-wrap img { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center top; border: 4px solid var(--bg); }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; background: linear-gradient(135deg, #fff 30%, var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero .subtitle { margin-top: 0.6rem; font-size: 1.05rem; color: var(--muted); font-weight: 300; }
+    .hero .cta { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn { padding: 0.65rem 1.5rem; border-radius: 50px; font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; display: inline-flex; align-items: center; gap: 0.4rem; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(82,176,67,0.35); }
+    .btn-primary { background: var(--accent); color: #fff; border: none; }
+    .btn-outline { background: transparent; color: var(--accent2); border: 2px solid var(--accent); }
+
+    /* HERO SOCIAL (bajo los botones) */
+    .hero-social { display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+    .hero-social a {
+      display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.1rem;
+      border-radius: 50px; border: 1px solid rgba(16,124,16,0.3);
+      color: var(--muted); text-decoration: none; font-size: 0.82rem; font-weight: 600;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .hero-social svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* SECTIONS */
+    section { max-width: 980px; margin: 0 auto; padding: 5rem 2rem; scroll-margin-top: 70px; }
+    .section-title { font-size: 1.7rem; font-weight: 700; margin-bottom: 2rem; display: flex; align-items: center; gap: 0.6rem; }
+    .section-title::after { content: ''; flex: 1; height: 2px; background: linear-gradient(to right, var(--accent2), transparent); border-radius: 2px; box-shadow: 0 0 8px rgba(82,176,67,0.7), 0 0 18px rgba(82,176,67,0.4); }
+
+    /* SECCIONES DESPLEGABLES — flecha verde */
+    .section-collapsible .section-title { cursor: pointer; }
+    .section-collapsible .section-title::before { content: '▼'; font-size: 0.8rem; color: var(--accent2); margin-right: 0.2rem; transition: transform 0.3s; display: inline-block; filter: drop-shadow(0 0 4px rgba(82,176,67,0.8)); }
+    .section-collapsible.collapsed .section-title::before { transform: rotate(-90deg); }
+
+    /* CARD — Opción 1: Solo hover glow (tarjetas generales) */
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(82,176,67,0.25), 0 0 2px rgba(82,176,67,0.1); border-color: rgba(16,124,16,0.25); }
+      50% { box-shadow: 0 0 22px rgba(82,176,67,0.55), 0 0 8px rgba(82,176,67,0.3); border-color: rgba(82,176,67,0.6); }
+    }
+    .card { background: var(--surface); border: 1px solid rgba(16,124,16,0.18); border-radius: var(--radius); padding: 1.5rem; transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+    .card:hover { border-color: rgba(82,176,67,0.7); box-shadow: 0 0 22px rgba(82,176,67,0.45), 0 0 6px rgba(82,176,67,0.2); transform: translateY(-3px); }
+
+    /* Opción 2: Glow pulsante (hero-social pills) */
+    .hero-social a { animation: pulse-glow 3s ease-in-out infinite; }
+    .hero-social a:nth-child(2) { animation-delay: 0.75s; }
+    .hero-social a:nth-child(3) { animation-delay: 1.5s; }
+    .hero-social a:nth-child(4) { animation-delay: 2.25s; }
+    .hero-social a:hover { animation: none; border-color: var(--accent2); color: var(--accent2); background: rgba(82,176,67,0.1); box-shadow: 0 0 28px rgba(82,176,67,0.6); }
+
+    /* Opción 3: Pulsante + hover intenso (social-card en redes) */
+    .social-card { animation: pulse-glow 3s ease-in-out infinite; }
+    .social-card:nth-child(2) { animation-delay: 0.6s; }
+    .social-card:nth-child(3) { animation-delay: 1.2s; }
+    .social-card:nth-child(4) { animation-delay: 1.8s; }
+    .social-card:nth-child(5) { animation-delay: 2.4s; }
+    .social-card:hover { animation: none; border-color: #7dd870; box-shadow: 0 0 32px rgba(82,176,67,0.75), 0 0 12px rgba(82,176,67,0.4), inset 0 0 20px rgba(82,176,67,0.06); transform: translateY(-4px); background: rgba(82,176,67,0.08); }
+
+    /* ABOUT */
+    .about-card { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .about-card p { color: var(--muted); line-height: 1.8; text-align: justify; }
+    .about-info { display: flex; flex-direction: column; gap: 0.7rem; }
+    .about-info .row { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; }
+    .about-info .row .row-icon { color: var(--accent2); font-size: 1.1rem; width: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .about-info .row .row-icon img { width: 20px; height: 20px; object-fit: contain; border-radius: 3px; background: #fff; padding: 2px; }
+    .about-info .row span:last-child { color: var(--muted); }
+    @media (max-width: 640px) { .about-card { grid-template-columns: 1fr; } }
+
+    /* CV */
+    .cv-section { text-align: center; }
+    .cv-preview { background: var(--surface); border: 2px solid rgba(82,176,67,0.6); border-radius: var(--radius); padding: 3rem 2rem; margin-bottom: 1rem; box-shadow: 0 0 18px rgba(82,176,67,0.45), 0 0 6px rgba(82,176,67,0.25); }
+    #sobre-mi .card, #herramientas .section-body, #habilidades .section-body { border: 2px solid rgba(82,176,67,0.6) !important; box-shadow: 0 0 18px rgba(82,176,67,0.45), 0 0 6px rgba(82,176,67,0.25) !important; border-radius: var(--radius); }
+    #herramientas .section-body, #habilidades .section-body { background: var(--surface); padding: 1.5rem; }
+    .cv-preview p { color: var(--muted); margin-bottom: 1.5rem; }
+
+    /* PROJECTS */
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.4rem; }
+    .proj-card { display: flex; flex-direction: column; gap: 0.8rem; }
+    .proj-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .proj-org { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent2); }
+    .proj-period { font-size: 0.72rem; color: var(--muted); }
+    .proj-card h3 { font-size: 1rem; font-weight: 700; line-height: 1.4; }
+    .proj-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.7; text-align: justify; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .proj-tag { background: var(--surface2); color: var(--muted); border-radius: 6px; padding: 0.2rem 0.6rem; font-size: 0.72rem; font-weight: 600; }
+    .proj-links { display: flex; gap: 0.6rem; margin-top: auto; flex-wrap: wrap; }
+    .proj-link { font-size: 0.8rem; font-weight: 600; color: var(--accent2); text-decoration: none; border: 1px solid rgba(16,124,16,0.3); border-radius: 6px; padding: 0.3rem 0.7rem; transition: border-color 0.2s, background 0.2s; display: inline-flex; align-items: center; gap: 0.35rem; }
+    .proj-link:hover { border-color: var(--accent2); background: rgba(16,124,16,0.1); }
+    .proj-link svg { flex-shrink: 0; }
+
+    /* EDUCATION */
+    .edu-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .edu-card { display: flex; align-items: flex-start; gap: 1.2rem; }
+    .edu-icon { font-size: 1.8rem; flex-shrink: 0; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: var(--surface2); border-radius: 10px; }
+    .edu-body h3 { font-size: 0.97rem; font-weight: 700; margin-bottom: 0.15rem; }
+    .edu-body .edu-school { font-size: 0.85rem; color: var(--accent2); font-weight: 600; }
+    .edu-body .edu-period { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+    .edu-body .edu-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; margin-top: 0.4rem; }
+    .edu-badge { display: inline-block; background: rgba(16,124,16,0.15); border: 1px solid var(--accent); color: var(--accent2); border-radius: 4px; padding: 0.1rem 0.5rem; font-size: 0.72rem; font-weight: 600; margin-top: 0.4rem; }
+
+    /* TOOLS */
+    .tools-grid { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .tool-badge { background: var(--surface2); border: 1px solid rgba(16,124,16,0.2); border-radius: 10px; padding: 0.55rem 1rem; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; transition: background 0.2s, border-color 0.2s; }
+    .tool-badge:hover { background: rgba(16,124,16,0.15); border-color: var(--accent); }
+    .tool-badge svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .tool-badge img { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
+
+    /* SKILLS */
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .skill-pill { background: var(--surface2); border: 1px solid rgba(16,124,16,0.2); border-radius: 50px; padding: 0.5rem 1.1rem; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.4rem; transition: background 0.2s, border-color 0.2s; }
+    .skill-pill:hover { background: rgba(16,124,16,0.15); border-color: var(--accent2); }
+
+    /* CERTIFICATIONS */
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+    .cert-card { display: flex; flex-direction: column; gap: 0.6rem; position: relative; }
+    .cert-header { display: flex; align-items: flex-start; gap: 1rem; }
+    .cert-icon { font-size: 2rem; flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+    .cert-icon img { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; }
+    .cert-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.2rem; }
+    .cert-card .meta { font-size: 0.82rem; color: var(--muted); }
+    .cert-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.3rem; }
+    .badge { display: inline-block; background: rgba(16,124,16,0.15); border: 1px solid var(--accent); color: var(--accent2); border-radius: 4px; padding: 0.1rem 0.5rem; font-size: 0.72rem; font-weight: 600; }
+    .cert-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; display: block; margin-top: 0.3rem; text-align: justify; }
+    .cert-link { font-size: 0.82rem; color: var(--accent2); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.3rem; margin-top: 0.3rem; }
+    .cert-link:hover { text-decoration: underline; }
+    .cert-toggle { display: none; }
+
+    /* SOCIAL SECTION (bottom) */
+    .social-grid { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; }
+    .social-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem; padding: 1.5rem 2rem; border-radius: var(--radius); background: var(--surface); border: 1px solid rgba(16,124,16,0.2); text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.9rem; transition: border-color 0.2s, transform 0.2s, background 0.2s, box-shadow 0.2s; min-width: 140px; text-align: center; }
+    .social-card svg { width: 40px; height: 40px; }
+
+    @keyframes footer-pulse {
+      0%, 100% { box-shadow: 0 -2px 10px rgba(82,176,67,0.15); border-color: rgba(16,124,16,0.15); }
+      50% { box-shadow: 0 -2px 22px rgba(82,176,67,0.4); border-color: rgba(82,176,67,0.45); }
+    }
+    /* SECCIONES DESPLEGABLES — body */
+    .section-body { overflow: visible; transition: max-height 0.4s ease, opacity 0.3s ease; max-height: 5000px; opacity: 1; padding-top: 4px; }
+    .section-collapsible.collapsed .section-body { overflow: hidden; }
+    .section-collapsible.collapsed .section-body { max-height: 0; opacity: 0; }
+    .section-collapsible.collapsed { padding-top: 1rem; padding-bottom: 1rem; }
+
+    footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid rgba(16,124,16,0.15); animation: footer-pulse 3s ease-in-out infinite; }
+    footer:hover { animation: none; border-color: #7dd870; box-shadow: 0 -2px 30px rgba(82,176,67,0.6); }
+    footer p { transition: text-shadow 0.2s; }
+    footer:hover p { text-shadow: 0 0 8px rgba(82,176,67,0.5); color: var(--accent2); }
+  </style>
+</head>
+<body>
+<audio id="sp-sound" src="sp.wav" preload="auto"></audio>
+<script>
+  function playSP() {
+    const s = document.getElementById('sp-sound');
+    s.currentTime = 0;
+    s.play();
+  }
+
+  function toggleSection(titleEl) {
+    playSP();
+    titleEl.closest('section').classList.toggle('collapsed');
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.card, .social-card, .hero-social a, .tool-badge, .skill-pill, nav a, .btn').forEach(function(el) {
+      el.addEventListener('click', playSP);
+    });
+  });
+</script>
+
+<!-- NAV -->
+<nav>
+  <a href="#sobre-mi">Sobre mí</a>
+  <a href="#experiencia">Experiencia</a>
+  <a href="#proyectos">Proyectos</a>
+  <a href="#cv">CV</a>
+  <a href="#habilidades">Habilidades</a>
+  <a href="#educacion">Educación</a>
+  <a href="#certificaciones">Certificaciones</a>
+  <a href="#redes">Redes</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="avatar-wrap">
+    <img src="Multimedia (2).jpg" alt="Styfferson Castro Hernández" />
+  </div>
+  <h1>Styfferson Castro Hernández</h1>
+  <p class="subtitle">QA Analyst · QA Mobile · SQL · Python · Estudiante de Ciberseguridad</p>
+  <div class="cta">
+    <a href="#sobre-mi" class="btn btn-primary">Conóceme</a>
+    <a href="#cv" class="btn btn-outline">Ver CV</a>
+  </div>
+
+  <!-- REDES BAJO LOS BOTONES -->
+  <div class="hero-social">
+    <a href="https://github.com/Styff-Castro" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+      GitHub
+    </a>
+    <a href="https://www.linkedin.com/in/styff-castro/" target="_blank">
+      <svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a href="mailto:scastroh7@gmail.com">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L12 9.548l8.073-6.055C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335"/></svg>
+      Gmail
+    </a>
+    <a href="mailto:scastro@softland.com.ar">
+      <img src="i.png" alt="Softland" style="width:16px;height:16px;object-fit:cover;border-radius:3px">
+      Softland
+    </a>
+  </div>
+</header>
+
+<!-- SOBRE MÍ -->
+<section id="sobre-mi">
+  <h2 class="section-title">👤 Sobre mí</h2>
+  <div class="card about-card">
+    <div>
+      <p>QA Analyst con experiencia en testing mobile y web, consultas SQL y automatización con Python. Actualmente trabajo en Softland Argentina asegurando la calidad de sistemas ERP. Estudiante de Ciberseguridad, certificado en inglés nivel B2 y en constante aprendizaje de nuevas tecnologías. Me apasiona garantizar que el software funcione de manera impecable y que cada detalle técnico respalde la lógica de negocio.</p>
+    </div>
+    <div class="about-info">
+      <div class="row"><span class="row-icon">📍</span><span>Buenos Aires, Argentina</span></div>
+      <div class="row"><span class="row-icon">📧</span><span>scastroh7@gmail.com</span></div>
+      <div class="row">
+        <span class="row-icon"><img src="i.png" alt="Softland" style="width:20px;height:20px;object-fit:cover;border-radius:3px"></span>
+        <span>QA Analyst en Softland Argentina</span>
+      </div>
+      <div class="row"><span class="row-icon"><img src="coderhouse.jpg" alt="Coderhouse" style="width:20px;height:20px;object-fit:cover;border-radius:3px"></span><span>Coderhouse · Estudiante de Ciberseguridad</span></div>
+      <div class="row"><span class="row-icon"><img src="opene.png" alt="Open English" style="width:20px;height:20px;object-fit:cover;border-radius:3px"></span><span>Inglés B2 — Open English</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CV -->
+<section id="cv" class="section-collapsible collapsed">
+  <h2 class="section-title" onclick="toggleSection(this)">📄 Currículum</h2>
+  <div class="section-body">
+    <div class="cv-section">
+      <div class="cv-preview">
+        <p>Descarga mi CV actualizado en formato PDF.</p>
+        <div style="display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;margin-top:0.8rem;">
+          <a href="https://drive.google.com/file/d/1l-FEK1S3biXUkQt52ozFOgl1M_JR_5bc/view?usp=sharing" target="_blank" class="btn btn-outline" style="animation:pulse-glow 3s ease-in-out infinite;">⬇️ 🇪🇸 CV</a>
+          <a href="https://drive.google.com/file/d/1ehN0IOhbhIlxvVG1eCAj_0B8USC9WRca/view?usp=sharing" target="_blank" class="btn btn-outline" style="animation:pulse-glow 3s ease-in-out infinite;">⬇️ 🇺🇸 CV</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIA LABORAL -->
+<section id="experiencia" class="section-collapsible collapsed">
+  <h2 class="section-title" onclick="toggleSection(this)">💼 Experiencia Laboral</h2>
+  <div class="section-body">
+  <div class="proj-grid">
+
+    <div class="card proj-card">
+      <div class="proj-top"><span class="proj-org">Softland Argentina</span><span class="proj-period">may. 2026 – actualidad</span></div>
+      <h3><img src="i.png" style="width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px"> 🧪 Tester QA Jr — Softland ERP</h3>
+      <p>Elaboración y ejecución de casos de prueba sobre el sistema ERP Softland Argentina. Validación funcional de módulos de gestión de clientes, facturación y base de datos. Trabajo directo con el equipo de desarrollo para identificar, documentar y hacer seguimiento de defectos en entornos de testing.</p>
+      <div class="proj-tags"><span class="proj-tag">QA Manual</span><span class="proj-tag">ERP</span><span class="proj-tag">Casos de Prueba</span><span class="proj-tag">Softland</span></div>
+    </div>
+
+  </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section id="proyectos" class="section-collapsible collapsed">
+  <h2 class="section-title" onclick="toggleSection(this)">🚀 Proyectos</h2>
+  <div class="section-body">
+  <div class="proj-grid">
+
+    <div class="card proj-card">
+      <div class="proj-top"><span class="proj-org">CoderHouse · Ciberseguridad</span><span class="proj-period">feb. – mar. 2026</span></div>
+      <h3><img src="coderhouse.jpg" style="width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px"> 🚀 Propuesta de Mejora Ciberseguridad — LexCorp</h3>
+      <p>Diseño de propuesta integral de mejora en ciberseguridad bajo enfoque Zero Trust para LexCorp tras incidente de ransomware. Incluyó estrategias de hardening de endpoints, migración de sistemas heredados, segmentación de red con VLANs y DMZ, política de respaldo 3-2-1 con inmutabilidad en la nube, e integración de NGFW e IDS/IPS (Suricata) orientados al bloqueo de IOCs.</p>
+      <div class="proj-tags"><span class="proj-tag">Ciberseguridad</span><span class="proj-tag">Zero Trust</span><span class="proj-tag">Hardening</span><span class="proj-tag">NGFW</span><span class="proj-tag">IDS/IPS</span></div>
+      <div class="proj-links">
+        <a href="https://drive.google.com/file/d/1JJJwXATqrn1sWNt2KefXceiM6wSSazPY/view?usp=drive_link" target="_blank" class="proj-link"><svg viewBox="0 0 87.3 78" width="14" height="14"><path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 53H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="M43.65 25L29.9 0c-1.35.8-2.5 1.9-3.3 3.3L1.2 48.5A9.06 9.06 0 0 0 0 53h27.5z" fill="#00ac47"/><path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 57.5c.8-1.4 1.2-2.95 1.2-4.5H60L73.55 76.8z" fill="#ea4335"/><path d="M43.65 25L57.4 0H13.9C12.55 0 11.2.35 10 1L43.65 25z" fill="#00832d"/><path d="M60 53H27.5L13.75 76.8c1.2.65 2.55 1.0 3.9 1.0h50.2c1.35 0 2.7-.35 3.9-1.0z" fill="#2684fc"/><path d="M73.4 26.5L59.65 3.3c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 60 53h26.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg> Drive</a>
+      </div>
+    </div>
+
+    <div class="card proj-card">
+      <div class="proj-top"><span class="proj-org">CoderHouse · Ciberseguridad</span><span class="proj-period">feb. – mar. 2026</span></div>
+      <h3><img src="coderhouse.jpg" style="width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px"> 🛡️ Análisis Forense — Ransomware LexCorp</h3>
+      <p>Informe técnico de respuesta a incidentes y análisis forense sobre un artefacto malicioso tipo Ransomware-as-a-Service (RaaS). Reconstrucción de la Cyber Kill Chain sobre el script PowerShell modificar_usuarios.ps1, análisis dinámico en sandbox (Any.run), identificación de técnicas de evasión (deshabilitación de Windows Defender), mecanismos de persistencia mediante tareas programadas y exfiltración de datos hacia servidor C2.</p>
+      <div class="proj-tags"><span class="proj-tag">Ciberseguridad</span><span class="proj-tag">Análisis Forense</span><span class="proj-tag">Kill Chain</span><span class="proj-tag">PowerShell</span><span class="proj-tag">Malware</span></div>
+      <div class="proj-links">
+        <a href="https://drive.google.com/file/d/1Gg2RCwPoX30JXf2G7hQT4pik4Z139DtP/view?usp=drive_link" target="_blank" class="proj-link"><svg viewBox="0 0 87.3 78" width="14" height="14"><path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 53H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="M43.65 25L29.9 0c-1.35.8-2.5 1.9-3.3 3.3L1.2 48.5A9.06 9.06 0 0 0 0 53h27.5z" fill="#00ac47"/><path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 57.5c.8-1.4 1.2-2.95 1.2-4.5H60L73.55 76.8z" fill="#ea4335"/><path d="M43.65 25L57.4 0H13.9C12.55 0 11.2.35 10 1L43.65 25z" fill="#00832d"/><path d="M60 53H27.5L13.75 76.8c1.2.65 2.55 1.0 3.9 1.0h50.2c1.35 0 2.7-.35 3.9-1.0z" fill="#2684fc"/><path d="M73.4 26.5L59.65 3.3c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 60 53h26.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg> Drive</a>
+      </div>
+    </div>
+
+    <div class="card proj-card">
+      <div class="proj-top"><span class="proj-org">No Country · S11-25</span><span class="proj-period">nov. 2025 – actualidad</span></div>
+      <h3><img src="nocountry.jpg" style="width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px"> 🐾 Pet Health Tracker</h3>
+      <p>Plataforma para centralizar el historial médico, vacunas y recordatorios de mascotas. Como QA Tester apliqué mentalidad "romper el sistema": identifiqué vulnerabilidades en autorización/tokens, documenté fallos en la API y evalué integridad SQL contra ataques IDOR.</p>
+      <div class="proj-tags"><span class="proj-tag">QA Testing</span><span class="proj-tag">Postman</span><span class="proj-tag">API REST</span><span class="proj-tag">SQL Server</span><span class="proj-tag">Seguridad</span></div>
+      <div class="proj-links">
+        <a href="https://github.com/S11-25-Equipo-55-WebApp/pet-tracker_front" target="_blank" class="proj-link"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a>
+        <a href="https://www.youtube.com/watch?v=L-DP9SQdYJE" target="_blank" class="proj-link"><svg viewBox="0 0 24 24" fill="#FF0000" width="14" height="14"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> Demo</a>
+        <a href="https://www.figma.com/design/yDekdTraSQU8gWnyFum8AO/Proyecto-UI?node-id=542-6273" target="_blank" class="proj-link"><svg viewBox="0 0 38 57" fill="none" width="14" height="14"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1ABCFE"/><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 0 1-19 0z" fill="#0ACF83"/><path d="M19 0v19h9.5a9.5 9.5 0 0 0 0-19H19z" fill="#FF7262"/><path d="M0 9.5a9.5 9.5 0 0 0 9.5 9.5H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#F24E1E"/><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#A259FF"/></svg> Figma</a>
+        <a href="https://drive.google.com/drive/folders/1fD75BL5Io6yb43nVAWOzJbniXBv_4Ity" target="_blank" class="proj-link"><svg viewBox="0 0 87.3 78" width="14" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 53H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="M43.65 25L29.9 0c-1.35.8-2.5 1.9-3.3 3.3L1.2 48.5A9.06 9.06 0 0 0 0 53h27.5z" fill="#00ac47"/><path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 57.5c.8-1.4 1.2-2.95 1.2-4.5H60L73.55 76.8z" fill="#ea4335"/><path d="M43.65 25L57.4 0H13.9C12.55 0 11.2.35 10 1L43.65 25z" fill="#00832d"/><path d="M60 53H27.5L13.75 76.8c1.2.65 2.55 1.0 3.9 1.0h50.2c1.35 0 2.7-.35 3.9-1.0z" fill="#2684fc"/><path d="M73.4 26.5L59.65 3.3c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 60 53h26.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg> Drive</a>
+      </div>
+    </div>
+
+    <div class="card proj-card">
+      <div class="proj-top"><span class="proj-org">No Country · S11-25</span><span class="proj-period">nov. 2025 – actualidad</span></div>
+      <h3><img src="nocountry.jpg" style="width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px"> 🏆 MVP Pet Tracker — Liderazgo QA</h3>
+      <p>Logro MVP en simulación laboral No Country (Equipo 55) replicando el flujo real de un equipo de desarrollo profesional. Lideré la estrategia de QA integral: testing de APIs con Postman, pruebas funcionales y de seguridad, documentación técnica completa y coordinación con el equipo de desarrollo para asegurar la calidad del producto final.</p>
+      <div class="proj-tags"><span class="proj-tag">No Country</span><span class="proj-tag">QA Lead</span><span class="proj-tag">Postman</span><span class="proj-tag">APIs</span><span class="proj-tag">MVP</span></div>
+      <div class="proj-links">
+        <a href="https://github.com/S11-25-Equipo-55-WebApp/pet-tracker_front" target="_blank" class="proj-link"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a>
+        <a href="https://drive.google.com/drive/folders/1fD75BL5Io6yb43nVAWOzJbniXBv_4Ity?usp=drive_link" target="_blank" class="proj-link"><svg viewBox="0 0 87.3 78" width="14" height="14"><path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 53H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="M43.65 25L29.9 0c-1.35.8-2.5 1.9-3.3 3.3L1.2 48.5A9.06 9.06 0 0 0 0 53h27.5z" fill="#00ac47"/><path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 57.5c.8-1.4 1.2-2.95 1.2-4.5H60L73.55 76.8z" fill="#ea4335"/><path d="M43.65 25L57.4 0H13.9C12.55 0 11.2.35 10 1L43.65 25z" fill="#00832d"/><path d="M60 53H27.5L13.75 76.8c1.2.65 2.55 1.0 3.9 1.0h50.2c1.35 0 2.7-.35 3.9-1.0z" fill="#2684fc"/><path d="M73.4 26.5L59.65 3.3c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 60 53h26.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg> Drive</a>
+      </div>
+    </div>
+
+    <div class="card proj-card">
+      <div class="proj-top"><span class="proj-org">No Country · S11-25</span><span class="proj-period">nov. 2025 – actualidad</span></div>
+      <h3><img src="nocountry.jpg" style="width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px"> 📱 QA Tester FIPE — Finanzas Personales</h3>
+      <p>Rol de QA Tester en el proyecto FIPE, plataforma web para gestión de ingresos, gastos y ahorros. Ejecución de pruebas funcionales sobre funcionalidades clave: registro de transacciones, clasificación por categorías, metas de ahorro y visualización de gráficos estadísticos. Validación de flujos de usuario y reporte de defectos.</p>
+      <div class="proj-tags"><span class="proj-tag">QA Testing</span><span class="proj-tag">Testing Funcional</span><span class="proj-tag">Reporte de Bugs</span><span class="proj-tag">Fintech</span></div>
+      <div class="proj-links">
+        <a href="https://www.linkedin.com/in/styff-castro/details/projects/" target="_blank" class="proj-link"><svg viewBox="0 0 24 24" width="14" height="14" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="card proj-card">
+      <div class="proj-top"><span class="proj-org">No Country · S21-06</span><span class="proj-period">feb. 2025 – mar. 2025</span></div>
+      <h3><img src="nocountry.jpg" style="width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px"> 📱 AppiFriends</h3>
+      <p>Aplicación móvil de conexiones sociales diseñada para fomentar vínculos genuinos a través de intereses compartidos y eventos grupales. Participé como QA Tester realizando casos de prueba y testing de software mobile.</p>
+      <div class="proj-tags"><span class="proj-tag">QA Mobile</span><span class="proj-tag">Casos de prueba</span><span class="proj-tag">Testing</span></div>
+      <div class="proj-links">
+        <a href="https://github.com/No-Country-simulation/s21-06-n-mobile" target="_blank" class="proj-link"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a>
+        <a href="https://drive.google.com/drive/folders/1Oko_NGCZgG8HhD6V7HT_WqE1PMkVtyaJ" target="_blank" class="proj-link"><svg viewBox="0 0 87.3 78" width="14" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 53H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="M43.65 25L29.9 0c-1.35.8-2.5 1.9-3.3 3.3L1.2 48.5A9.06 9.06 0 0 0 0 53h27.5z" fill="#00ac47"/><path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 57.5c.8-1.4 1.2-2.95 1.2-4.5H60L73.55 76.8z" fill="#ea4335"/><path d="M43.65 25L57.4 0H13.9C12.55 0 11.2.35 10 1L43.65 25z" fill="#00832d"/><path d="M60 53H27.5L13.75 76.8c1.2.65 2.55 1.0 3.9 1.0h50.2c1.35 0 2.7-.35 3.9-1.0z" fill="#2684fc"/><path d="M73.4 26.5L59.65 3.3c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 60 53h26.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg> Drive</a>
+      </div>
+    </div>
+
+    <div class="card proj-card">
+      <div class="proj-top"><span class="proj-org">No Country · C23-68</span><span class="proj-period">ene. 2025 – feb. 2025</span></div>
+      <h3><img src="nocountry.jpg" style="width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px"> 💸 FIPE — Finanzas Personales</h3>
+      <p>Plataforma para organizar finanzas, controlar deudas y visualizar patrones de consumo mediante gráficos interactivos. Incluye blog financiero con consejos para decisiones económicas seguras.</p>
+      <div class="proj-tags"><span class="proj-tag">QA Testing</span><span class="proj-tag">MongoDB</span><span class="proj-tag">Casos de prueba</span></div>
+      <div class="proj-links">
+        <a href="https://github.com/No-Country-simulation/c23-68-webapp" target="_blank" class="proj-link"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a>
+        <a href="https://drive.google.com/drive/folders/1KB8-uPcMmcG9aVUH5yIVbCoy6IFBUBea" target="_blank" class="proj-link"><svg viewBox="0 0 87.3 78" width="14" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 53H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="M43.65 25L29.9 0c-1.35.8-2.5 1.9-3.3 3.3L1.2 48.5A9.06 9.06 0 0 0 0 53h27.5z" fill="#00ac47"/><path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 57.5c.8-1.4 1.2-2.95 1.2-4.5H60L73.55 76.8z" fill="#ea4335"/><path d="M43.65 25L57.4 0H13.9C12.55 0 11.2.35 10 1L43.65 25z" fill="#00832d"/><path d="M60 53H27.5L13.75 76.8c1.2.65 2.55 1.0 3.9 1.0h50.2c1.35 0 2.7-.35 3.9-1.0z" fill="#2684fc"/><path d="M73.4 26.5L59.65 3.3c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 60 53h26.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg> Drive</a>
+      </div>
+    </div>
+
+    <div class="card proj-card">
+      <div class="proj-top"><span class="proj-org">Proyecto Personal</span><span class="proj-period">feb. 2025</span></div>
+      <h3>🛠️ 🚌 Rueda Segura</h3>
+      <p>Sistema de gestión integral para flotas de vehículos en MySQL. Administra vehículos, seguros, clientes, contratos, mantenimiento y repuestos.</p>
+      <div class="proj-tags"><span class="proj-tag">MySQL</span><span class="proj-tag">Vistas</span><span class="proj-tag">Gestión de BD</span></div>
+      <div class="proj-links">
+        <a href="https://github.com/Styff-Castro/Rueda-Segura" target="_blank" class="proj-link"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a>
+      </div>
+    </div>
+
+    <div class="card proj-card">
+      <div class="proj-top"><span class="proj-org">CoderHouse · Comisión 57810</span><span class="proj-period">jun. 2024</span></div>
+      <h3><img src="coderhouse.jpg" style="width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px"> 🎮 Zona Arcade — Portal Gamer</h3>
+      <p>Proyecto final Python en CoderHouse. Web de venta de consolas, juegos y accesorios con sistema de registro, login y roles. Staff puede agregar, editar y eliminar productos.</p>
+      <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Django</span><span class="proj-tag">SQLite</span><span class="proj-tag">HTML/CSS</span></div>
+      <div class="proj-links">
+        <a href="https://github.com/Styff-Castro/Castro-Styfferson-57810" target="_blank" class="proj-link"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a>
+      </div>
+    </div>
+
+    <div class="card proj-card">
+      <div class="proj-top"><span class="proj-org">CoderHouse · QA Manual</span><span class="proj-period">oct. – dic. 2023</span></div>
+      <h3><img src="coderhouse.jpg" style="width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px"> 🧪 Proyecto Final QA Manual — NIKE</h3>
+      <p>Top 10 de la cohorte. Testing funcional completo sobre nike.com: diseño de casos de prueba positivos y negativos, análisis de backend con DevTools (910 solicitudes HTTP), reporte formal de bugs y testing de APIs REST con Postman.</p>
+      <div class="proj-tags"><span class="proj-tag">QA Manual</span><span class="proj-tag">Postman</span><span class="proj-tag">DevTools</span><span class="proj-tag">Bug Reporting</span><span class="proj-tag">Lighthouse</span></div>
+      <div class="proj-links">
+        <a href="https://github.com/Styff-Castro/Proyecto-Final-Tester-QA-Manual" target="_blank" class="proj-link"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a>
+        <a href="https://drive.google.com/drive/folders/1TfAc47M2YPwh7SCma0U0g2l1TZKhI6vq" target="_blank" class="proj-link"><svg viewBox="0 0 87.3 78" width="14" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 53H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="M43.65 25L29.9 0c-1.35.8-2.5 1.9-3.3 3.3L1.2 48.5A9.06 9.06 0 0 0 0 53h27.5z" fill="#00ac47"/><path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 57.5c.8-1.4 1.2-2.95 1.2-4.5H60L73.55 76.8z" fill="#ea4335"/><path d="M43.65 25L57.4 0H13.9C12.55 0 11.2.35 10 1L43.65 25z" fill="#00832d"/><path d="M60 53H27.5L13.75 76.8c1.2.65 2.55 1.0 3.9 1.0h50.2c1.35 0 2.7-.35 3.9-1.0z" fill="#2684fc"/><path d="M73.4 26.5L59.65 3.3c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 60 53h26.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg> Drive</a>
+      </div>
+    </div>
+
+    <div class="card proj-card">
+      <div class="proj-top"><span class="proj-org">CoderHouse · QA Manual</span><span class="proj-period">oct. – dic. 2023</span></div>
+      <h3><img src="coderhouse.jpg" style="width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px"> Performance Testing — NIKE (Lighthouse)</h3>
+      <p>Análisis comparativo de rendimiento del sitio web de NIKE en desktop y móvil usando Google Lighthouse. Se identificaron cuellos de botella en Performance, Accesibilidad y Buenas Prácticas, generando un reporte detallado de mejoras.</p>
+      <div class="proj-tags"><span class="proj-tag">Lighthouse</span><span class="proj-tag">Performance</span><span class="proj-tag">QA Manual</span><span class="proj-tag">UX</span></div>
+      <div class="proj-links">
+        <a href="https://drive.google.com/file/d/11qE1pxbs7ul5MX8foYq7dogQf075lvTb/view" target="_blank" class="proj-link"><svg viewBox="0 0 87.3 78" width="14" height="14"><path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 53H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="M43.65 25L29.9 0c-1.35.8-2.5 1.9-3.3 3.3L1.2 48.5A9.06 9.06 0 0 0 0 53h27.5z" fill="#00ac47"/><path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 57.5c.8-1.4 1.2-2.95 1.2-4.5H60L73.55 76.8z" fill="#ea4335"/><path d="M43.65 25L57.4 0H13.9C12.55 0 11.2.35 10 1L43.65 25z" fill="#00832d"/><path d="M60 53H27.5L13.75 76.8c1.2.65 2.55 1.0 3.9 1.0h50.2c1.35 0 2.7-.35 3.9-1.0z" fill="#2684fc"/><path d="M73.4 26.5L59.65 3.3c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 60 53h26.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg> Drive</a>
+      </div>
+    </div>
+
+    <div class="card proj-card">
+      <div class="proj-top"><span class="proj-org">CoderHouse · QA Manual</span><span class="proj-period">oct. – dic. 2023</span></div>
+      <h3><img src="coderhouse.jpg" style="width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px"> Reporte de Bugs — NIKE</h3>
+      <p>Proyecto Top 10 de la cohorte. Reporte formal y detallado de bugs encontrados en nike.com: documentación del entorno de prueba, pasos para reproducir, severidad, evidencia y seguimiento. Enfoque en transformar errores en documentos accionables para el equipo de desarrollo.</p>
+      <div class="proj-tags"><span class="proj-tag">Bug Reporting</span><span class="proj-tag">QA Manual</span><span class="proj-tag">Top 10</span></div>
+      <div class="proj-links">
+        <a href="https://drive.google.com/file/d/1HvM5NmLC1h6E09OObSHqwSc8KGzytM86/view" target="_blank" class="proj-link"><svg viewBox="0 0 87.3 78" width="14" height="14"><path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 53H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="M43.65 25L29.9 0c-1.35.8-2.5 1.9-3.3 3.3L1.2 48.5A9.06 9.06 0 0 0 0 53h27.5z" fill="#00ac47"/><path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 57.5c.8-1.4 1.2-2.95 1.2-4.5H60L73.55 76.8z" fill="#ea4335"/><path d="M43.65 25L57.4 0H13.9C12.55 0 11.2.35 10 1L43.65 25z" fill="#00832d"/><path d="M60 53H27.5L13.75 76.8c1.2.65 2.55 1.0 3.9 1.0h50.2c1.35 0 2.7-.35 3.9-1.0z" fill="#2684fc"/><path d="M73.4 26.5L59.65 3.3c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 60 53h26.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg> Drive</a>
+      </div>
+    </div>
+
+    <div class="card proj-card">
+      <div class="proj-top"><span class="proj-org">CoderHouse · QA Manual</span><span class="proj-period">oct. – dic. 2023</span></div>
+      <h3><img src="coderhouse.jpg" style="width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px"> Casos de Prueba — NIKE</h3>
+      <p>Diseño y ejecución de casos de prueba positivos y negativos para validar funcionalidades críticas de nike.com. Enfoque en validación de datos del cliente, robustez del sistema ante entradas inválidas y verificación de flujos de registro y compra.</p>
+      <div class="proj-tags"><span class="proj-tag">Casos de Prueba</span><span class="proj-tag">QA Manual</span><span class="proj-tag">Validación</span></div>
+      <div class="proj-links">
+        <a href="https://docs.google.com/spreadsheets/d/1pe0tBH3crV0yZh2RT7uQrrbaUx6wLzLr/edit" target="_blank" class="proj-link"><svg viewBox="0 0 87.3 78" width="14" height="14"><path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 53H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="M43.65 25L29.9 0c-1.35.8-2.5 1.9-3.3 3.3L1.2 48.5A9.06 9.06 0 0 0 0 53h27.5z" fill="#00ac47"/><path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 57.5c.8-1.4 1.2-2.95 1.2-4.5H60L73.55 76.8z" fill="#ea4335"/><path d="M43.65 25L57.4 0H13.9C12.55 0 11.2.35 10 1L43.65 25z" fill="#00832d"/><path d="M60 53H27.5L13.75 76.8c1.2.65 2.55 1.0 3.9 1.0h50.2c1.35 0 2.7-.35 3.9-1.0z" fill="#2684fc"/><path d="M73.4 26.5L59.65 3.3c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 60 53h26.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg> Drive</a>
+        <a href="https://drive.google.com/file/d/1ymbn80nPtEglGiTr2h2oI_Vce6jtEN8i/view" target="_blank" class="proj-link"><svg viewBox="0 0 87.3 78" width="14" height="14"><path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 53H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="M43.65 25L29.9 0c-1.35.8-2.5 1.9-3.3 3.3L1.2 48.5A9.06 9.06 0 0 0 0 53h27.5z" fill="#00ac47"/><path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 57.5c.8-1.4 1.2-2.95 1.2-4.5H60L73.55 76.8z" fill="#ea4335"/><path d="M43.65 25L57.4 0H13.9C12.55 0 11.2.35 10 1L43.65 25z" fill="#00832d"/><path d="M60 53H27.5L13.75 76.8c1.2.65 2.55 1.0 3.9 1.0h50.2c1.35 0 2.7-.35 3.9-1.0z" fill="#2684fc"/><path d="M73.4 26.5L59.65 3.3c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 60 53h26.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg> Reporte</a>
+      </div>
+    </div>
+
+    <div class="card proj-card">
+      <div class="proj-top"><span class="proj-org">CoderHouse · QA Manual</span><span class="proj-period">2023</span></div>
+      <h3><img src="coderhouse.jpg" style="width:18px;height:18px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px"> Testing de APIs con Postman</h3>
+      <p>Validación de la lógica de negocio de APIs REST mediante Postman durante el curso de Tester QA Manual en CoderHouse. Diseño de colecciones de prueba, validación de respuestas JSON, verificación de códigos de estado HTTP y pruebas de autenticación sobre la API Pokémon.</p>
+      <div class="proj-tags"><span class="proj-tag">Postman</span><span class="proj-tag">API REST</span><span class="proj-tag">QA Manual</span><span class="proj-tag">JSON</span></div>
+      <div class="proj-links">
+        <a href="https://drive.google.com/file/d/1yM4AwchOhng_Bxhdncv5817OrRQxJIih/view" target="_blank" class="proj-link"><svg viewBox="0 0 87.3 78" width="14" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3L27.5 53H0c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="M43.65 25L29.9 0c-1.35.8-2.5 1.9-3.3 3.3L1.2 48.5A9.06 9.06 0 0 0 0 53h27.5z" fill="#00ac47"/><path d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75L86.1 57.5c.8-1.4 1.2-2.95 1.2-4.5H60L73.55 76.8z" fill="#ea4335"/><path d="M43.65 25L57.4 0H13.9C12.55 0 11.2.35 10 1L43.65 25z" fill="#00832d"/><path d="M60 53H27.5L13.75 76.8c1.2.65 2.55 1.0 3.9 1.0h50.2c1.35 0 2.7-.35 3.9-1.0z" fill="#2684fc"/><path d="M73.4 26.5L59.65 3.3c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 60 53h26.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg> Drive</a>
+      </div>
+    </div>
+
+  </div>
+  </div>
+</section>
+
+<!-- EDUCACIÓN -->
+<section id="educacion" class="section-collapsible collapsed">
+  <h2 class="section-title" onclick="toggleSection(this)">🎓 Educación</h2>
+  <div class="section-body">
+  <div class="card edu-list">
+    <div class="edu-card">
+      <div class="edu-icon" style="padding:0;overflow:hidden">
+        <img src="coderhouse.jpg" alt="Coderhouse" style="width:48px;height:48px;object-fit:cover;border-radius:10px">
+      </div>
+      <div class="edu-body">
+        <h3>Ciberseguridad</h3>
+        <div class="edu-school">Coderhouse</div>
+        <div class="edu-period">2026</div>
+        <div class="edu-desc">Protección de activos digitales, identificación de vulnerabilidades, seguridad de redes y análisis de amenazas.</div>
+        <span class="edu-badge">🏆 Mejor proyecto de la cursada</span>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon" style="padding:0;overflow:hidden">
+        <img src="educacion it.png" alt="EducacionIT" style="width:48px;height:48px;object-fit:cover;border-radius:10px">
+      </div>
+      <div class="edu-body">
+        <h3>Testing QA — Academia Digitalers</h3>
+        <div class="edu-school">EducacionIT</div>
+        <div class="edu-period">2025</div>
+        <div class="edu-desc">Formación intensiva de 40 horas en aseguramiento de calidad de software con validación mediante exámenes rigurosos.</div>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon" style="padding:0;overflow:hidden">
+        <img src="coderhouse.jpg" alt="Coderhouse" style="width:48px;height:48px;object-fit:cover;border-radius:10px">
+      </div>
+      <div class="edu-body">
+        <h3>Python</h3>
+        <div class="edu-school">Coderhouse</div>
+        <div class="edu-period">abr. 2024 – jul. 2024</div>
+        <div class="edu-desc">Egresado con distinción. Fundamentos de Python, estructuras de control y desarrollo web con Django.</div>
+        <span class="edu-badge">🏆 Top 10 cohorte</span>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon" style="padding:0;overflow:hidden">
+        <img src="coderhouse.jpg" alt="Coderhouse" style="width:48px;height:48px;object-fit:cover;border-radius:10px">
+      </div>
+      <div class="edu-body">
+        <h3>SQL</h3>
+        <div class="edu-school">Coderhouse</div>
+        <div class="edu-period">2023 – 2024</div>
+        <div class="edu-desc">Egresado con distinción. Consultas avanzadas, modelado de bases de datos relacionales y extracción de información estratégica.</div>
+        <span class="edu-badge">🏆 Top 10 cohorte</span>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon" style="padding:0;overflow:hidden">
+        <img src="coderhouse.jpg" alt="Coderhouse" style="width:48px;height:48px;object-fit:cover;border-radius:10px">
+      </div>
+      <div class="edu-body">
+        <h3>Tester QA Manual</h3>
+        <div class="edu-school">Coderhouse</div>
+        <div class="edu-period">oct. 2023 – dic. 2023</div>
+        <div class="edu-desc">Egresado con distinción. Casos de prueba, bug reporting, testing de APIs con Postman y análisis de backend con DevTools.</div>
+        <span class="edu-badge">🏆 Top 10 cohorte</span>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon" style="padding:0;overflow:hidden">
+        <img src="ucab.png" alt="UCAB" style="width:48px;height:48px;object-fit:cover;border-radius:10px">
+      </div>
+      <div class="edu-body">
+        <h3>Contaduría Pública</h3>
+        <div class="edu-school">Universidad Católica Andrés Bello</div>
+        <div class="edu-period">2014 – 2018</div>
+        <div class="edu-desc">Análisis numérico, atención al detalle y pensamiento lógico — base para análisis de datos y QA.</div>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon" style="padding:0;overflow:hidden">
+        <img src="irr.jpg" alt="Instituto Rafael Rangel" style="width:48px;height:48px;object-fit:cover;border-radius:10px">
+      </div>
+      <div class="edu-body">
+        <h3>Bachiller en Ciencias</h3>
+        <div class="edu-school">U.E. Instituto Rafael Rangel</div>
+        <div class="edu-period">2002 – 2008</div>
+        <div class="edu-desc">Énfasis en pensamiento analítico y científico, lógica, matemáticas y metodología de la investigación.</div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- HERRAMIENTAS -->
+<section id="herramientas" class="section-collapsible collapsed">
+  <h2 class="section-title" onclick="toggleSection(this)">🛠️ Herramientas</h2>
+  <div class="section-body">
+  <div class="card">
+    <div class="tools-grid">
+
+      <span class="tool-badge">
+        <svg viewBox="0 0 24 24" fill="#3776AB"><path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.989S0 5.789 0 11.969c0 6.18 3.403 5.963 3.403 5.963h2.031v-2.867s-.109-3.403 3.347-3.403h5.77s3.24.052 3.24-3.13V3.248S18.338 0 11.914 0zm-3.21 1.87a1.049 1.049 0 1 1 0 2.098 1.049 1.049 0 0 1 0-2.098z"/><path d="M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.032S24 18.211 24 12.031c0-6.18-3.403-5.963-3.403-5.963h-2.031v2.867s.109 3.403-3.347 3.403h-5.77s-3.24-.052-3.24 3.13v5.284S5.662 24 12.086 24zm3.21-1.87a1.049 1.049 0 1 1 0-2.098 1.049 1.049 0 0 1 0 2.098z" fill="#FFD43B"/></svg>
+        Python
+      </span>
+
+      <span class="tool-badge">
+        <!-- SQL Server -->
+        <svg viewBox="0 0 24 24" width="20" height="20"><ellipse cx="12" cy="6" rx="10" ry="4" fill="#CC2927"/><path d="M2 6v4c0 2.21 4.48 4 10 4s10-1.79 10-4V6c0 2.21-4.48 4-10 4S2 8.21 2 6z" fill="#CC2927"/><path d="M2 10v4c0 2.21 4.48 4 10 4s10-1.79 10-4v-4c0 2.21-4.48 4-10 4S2 12.21 2 10z" fill="#AA1F1F"/><path d="M2 14v4c0 2.21 4.48 4 10 4s10-1.79 10-4v-4c0 2.21-4.48 4-10 4S2 16.21 2 14z" fill="#922020"/></svg>
+        SQL Server
+      </span>
+
+      <span class="tool-badge">
+        <!-- Postman -->
+        <svg viewBox="0 0 32 32" width="20" height="20"><circle cx="16" cy="16" r="16" fill="#FF6C37"/><path d="M22.1 9.9a8.6 8.6 0 1 0 0 12.2L16 16l6.1-6.1zM16 22.1A6.1 6.1 0 1 1 22.1 16 6.1 6.1 0 0 1 16 22.1z" fill="#fff"/><path d="M16 13.5l-1.5 1.5 1.5 1.5 1.5-1.5z" fill="#FF6C37"/></svg>
+        Postman
+      </span>
+
+      <span class="tool-badge">
+        <!-- JavaScript -->
+        <svg viewBox="0 0 32 32" width="20" height="20"><rect width="32" height="32" rx="3" fill="#F7DF1E"/><path d="M9 25.2l2.1-1.3c.4.7.8 1.3 1.7 1.3.9 0 1.4-.3 1.4-1.7V15h2.6v8.6c0 2.8-1.6 4-4 4-2.1 0-3.3-1.1-3.8-2.4zm9.4-.3l2.1-1.2c.5.9 1.2 1.5 2.4 1.5 1 0 1.7-.5 1.7-1.2 0-.8-.7-1.1-1.8-1.6l-.6-.3c-1.8-.8-3-1.7-3-3.7 0-1.9 1.4-3.3 3.6-3.3 1.6 0 2.7.5 3.5 1.9l-2 1.3c-.4-.8-.9-1.1-1.6-1.1-.7 0-1.1.4-1.1 1 0 .7.4 1 1.5 1.4l.6.3c2.1.9 3.3 1.8 3.3 3.9 0 2.2-1.7 3.5-4 3.5-2.2 0-3.6-1-4.6-2.4z" fill="#000"/></svg>
+        JavaScript
+      </span>
+
+      <span class="tool-badge">
+        <svg viewBox="0 0 24 24" fill="#007ACC"><path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 19.923V4.077a1.5 1.5 0 0 0-.85-1.49zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg>
+        VS Code
+      </span>
+
+      <span class="tool-badge">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" alt="Jira" />
+        Jira
+      </span>
+
+      <span class="tool-badge">
+        <svg viewBox="0 0 24 24" fill="#F05032"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/></svg>
+        Git
+      </span>
+
+      <span class="tool-badge">
+        <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </span>
+
+      <span class="tool-badge">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django" style="filter:brightness(0) invert(1)" />
+        Django
+      </span>
+
+      <span class="tool-badge">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" />
+        MySQL
+      </span>
+
+      <span class="tool-badge">
+        <!-- Excel green icon -->
+        <svg viewBox="0 0 24 24" width="20" height="20"><rect width="24" height="24" rx="3" fill="#217346"/><path d="M7 7h4l1.5 3L14 7h4l-3 5 3 5h-4l-1.5-3L11 17H7l3-5z" fill="#fff"/></svg>
+        Excel
+      </span>
+
+      <span class="tool-badge">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/selenium/selenium-original.svg" alt="Selenium" />
+        Selenium
+      </span>
+
+      <span class="tool-badge">
+        <!-- Kali Linux logo real -->
+        <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg" fill="#268BEE"><path d="M12.984 2.03c-3.4.09-6.5 1.97-8.15 4.99L12 13.46l6.3-4.46c-.56-1.02-1.34-1.92-2.28-2.63L13.5 8.5l-.52-5.58c0-.28.01-.56.03-.83zM4.28 7.87C3.47 9.36 3 11.12 3 13c0 3.39 1.67 6.39 4.23 8.24L12 17.4l4.77 3.84C19.33 19.39 21 16.39 21 13c0-1.88-.47-3.64-1.28-5.13L13 12.54v-7.5a9.15 9.15 0 0 0-.98-.04c-.35 0-.7.02-1.03.05v7.49L4.28 7.87z"/></svg>
+        Kali Linux
+      </span>
+
+      <span class="tool-badge">
+        <!-- Lighthouse logo real (Google) -->
+        <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 3 7.5v9L12 22l9-5.5v-9L12 2zm0 2.31 6.5 3.97v7.44L12 19.69l-6.5-3.97V8.28L12 4.31z" fill="#F44B21"/><path d="M12 6.5 7 9.5v5l5 3 5-3v-5L12 6.5zm0 1.73 3.5 2.14v4.27L12 16.77l-3.5-2.13V10.37L12 8.23z" fill="#FFA827"/><path d="M12 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" fill="#fff"/></svg>
+        Lighthouse
+      </span>
+
+      <span class="tool-badge">
+        <!-- Zendesk logo real -->
+        <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M11.27 5.5C11.27 3.57 9.7 2 7.77 2S4.27 3.57 4.27 5.5v13l7-3.24V5.5zm1.46 13.04L19.73 22V9.04c0-1.93-1.57-3.5-3.5-3.5s-3.5 1.57-3.5 3.5v9.5z" fill="#03363D"/></svg>
+        Zendesk
+      </span>
+
+      <span class="tool-badge">
+        <!-- Trello -->
+        <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="3" fill="#0052CC"/><rect x="3.5" y="3.5" width="6.5" height="14" rx="1.5" fill="#fff"/><rect x="14" y="3.5" width="6.5" height="9" rx="1.5" fill="#fff"/></svg>
+        Trello
+      </span>
+
+      <span class="tool-badge">
+        <!-- Notion -->
+        <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466l1.823 1.447zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.047.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933l3.222-.187z" fill="#000"/></svg>
+        Notion
+      </span>
+
+      <span class="tool-badge">
+        <!-- ClickUp -->
+        <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M2.338 16.373l2.686-2.035c1.558 2.05 3.219 3.003 5.037 3.003 1.808 0 3.45-.944 4.983-2.972l2.71 2.003C15.567 19.207 13.092 21 10.061 21c-3.039 0-5.558-1.801-7.723-4.627z" fill="#8930FD"/><path d="M10.064 5.77l-5.95 5.448-2.4-2.621 8.35-7.597 8.287 7.603-2.413 2.609-5.874-5.442z" fill="url(#cu_grad)"/><defs><linearGradient id="cu_grad" x1="2" y1="9" x2="20" y2="9" gradientUnits="userSpaceOnUse"><stop stop-color="#8930FD"/><stop offset="1" stop-color="#49CCF9"/></linearGradient></defs></svg>
+        ClickUp
+      </span>
+
+      <span class="tool-badge">
+        <!-- Apium (Appium) -->
+        <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#662D91"/><path d="M8 16l4-8 4 8h-2.5l-1.5-3-1.5 3H8z" fill="#fff"/></svg>
+        Appium
+      </span>
+
+      <span class="tool-badge">
+        <!-- PostgreSQL -->
+        <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M17.128 0a10.134 10.134 0 0 0-2.755.403l-.063.02A10.922 10.922 0 0 0 12.6.258C11.422.238 10.41.524 9.594 1 8.79.721 7.122.24 5.364.336 4.14.403 2.804.775 1.814 1.82.827 2.865.305 4.482.415 6.682c.03.607.139 1.232.291 1.849a10.458 10.458 0 0 0-.301 1.107c-.125.724-.162 1.48-.099 2.198.193 2.152 1.094 4.23 3.008 5.55 1.02.705 2.351 1.072 3.761 1.072h.019c.406 0 .8-.025 1.178-.077.08.143.166.284.26.42 1.52 2.153 4.044 3.196 7.23 3.196h.01c1.643 0 3.16-.348 4.376-1.027 1.3-.724 2.264-1.852 2.749-3.288.44-1.317.58-2.87.403-4.609a14.213 14.213 0 0 0-.325-1.85c.162-.513.297-1.042.385-1.57.253-1.507.114-2.94-.418-4.03C21.94 1.012 19.952.003 17.5 0zm.09 1.81h.006c1.716.028 3.088.694 3.839 1.913.384.636.559 1.572.406 2.735h-.003c-.078.574-.219 1.15-.395 1.732a9.727 9.727 0 0 0-.404-.66c-1.26-1.902-3.251-3.064-5.565-3.273-.527-.048-1.071-.042-1.618.014-.35.037-.697.09-1.04.163-.347.074-.685.168-1.005.28a6.972 6.972 0 0 0-.924.41c-.17.09-.34.19-.506.299a5.668 5.668 0 0 0-.454.352c-.12.103-.233.207-.341.314a4.1 4.1 0 0 0-.294.327c-.08.103-.158.208-.228.316a3.28 3.28 0 0 0-.157.283c-.037.078-.07.157-.097.238a2.17 2.17 0 0 0-.068.322c-.013.106-.018.214-.015.323.005.233.06.468.148.694.19.482.512.913.904 1.263.39.35.848.62 1.33.803.481.183.988.278 1.498.278h.012c.374 0 .745-.045 1.107-.133.366-.09.718-.229 1.05-.41.33-.18.636-.403.905-.667.269-.264.5-.568.686-.905.188-.338.328-.706.415-1.092.088-.385.12-.789.097-1.193a4.65 4.65 0 0 0-.15-.924 4.93 4.93 0 0 0-.357-.887c-.155-.301-.343-.583-.558-.836a5.356 5.356 0 0 0-.735-.723c.16-.04.323-.072.489-.093.353-.046.713-.053 1.077-.02 1.897.171 3.511 1.106 4.537 2.662.424.643.73 1.384.897 2.186.045.215.083.434.113.657.076.574.093 1.172.05 1.78a8.87 8.87 0 0 1-.146 1.064 8.74 8.74 0 0 1-.432 1.446c-.08.198-.166.393-.26.583-.178.362-.38.7-.604 1.008-.224.309-.47.589-.733.84-.264.25-.545.468-.839.655-.293.186-.6.34-.914.46-.313.12-.635.207-.96.258-.328.051-.658.067-.99.05a4.85 4.85 0 0 1-.972-.163 5.366 5.366 0 0 1-.912-.38 5.733 5.733 0 0 1-.82-.572 5.906 5.906 0 0 1-.7-.74 5.912 5.912 0 0 1-.545-.879 5.584 5.584 0 0 1-.364-1 5.069 5.069 0 0 1-.148-1.091c-.006-.37.032-.742.115-1.104.082-.362.206-.713.37-1.046.162-.333.365-.648.601-.935.236-.287.504-.546.8-.77.294-.225.614-.415.952-.566.337-.15.69-.264 1.05-.34.36-.075.728-.112 1.1-.111h.004c.244 0 .486.016.727.047.24.031.477.079.709.142.232.063.458.143.676.236.219.095.43.202.63.322.202.12.394.252.574.396.18.144.349.3.502.467.154.166.293.342.416.528.123.186.23.38.32.58.09.2.162.406.217.617.055.21.09.426.107.645.016.218.013.438-.009.655a4.08 4.08 0 0 1-.116.655 3.88 3.88 0 0 1-.232.625 3.65 3.65 0 0 1-.34.567 3.452 3.452 0 0 1-.437.488 3.28 3.28 0 0 1-.524.388 3.132 3.132 0 0 1-.597.272 3.018 3.018 0 0 1-.654.142 2.945 2.945 0 0 1-.69-.008 2.907 2.907 0 0 1-.657-.16 2.899 2.899 0 0 1-.597-.306 2.92 2.92 0 0 1-.503-.441 2.964 2.964 0 0 1-.385-.56 3.03 3.03 0 0 1-.247-.659 3.12 3.12 0 0 1-.085-.728c.003-.245.042-.49.116-.725.074-.236.181-.462.318-.67.138-.208.305-.398.497-.562.192-.165.408-.303.639-.41.232-.108.477-.186.728-.232.251-.046.507-.062.763-.046.254.016.507.063.75.138.243.075.475.18.69.311.214.131.41.29.583.474.173.183.321.39.44.612.118.222.206.459.26.705.055.245.075.498.058.75a3.25 3.25 0 0 1-.112.752 3.42 3.42 0 0 1-.272.693 3.55 3.55 0 0 1-.42.605 3.649 3.649 0 0 1-.554.494 3.718 3.718 0 0 1-.667.363 3.756 3.756 0 0 1-.757.213 3.77 3.77 0 0 1-.823.047 3.756 3.756 0 0 1-.82-.143 3.72 3.72 0 0 1-.748-.326 3.65 3.65 0 0 1-.644-.495 3.564 3.564 0 0 1-.511-.645 3.46 3.46 0 0 1-.353-.775 3.345 3.345 0 0 1-.17-.878 3.22 3.22 0 0 1 .038-.92c.073-.308.189-.607.344-.887.155-.28.347-.542.57-.778.224-.236.477-.446.754-.626.277-.18.577-.33.89-.447.313-.116.638-.2.97-.248.333-.048.67-.063 1.007-.044.335.019.67.07.995.15.326.08.64.191.94.33.3.138.583.304.845.495.262.19.502.406.716.643.214.237.401.494.557.77.156.274.28.566.37.864.09.299.146.606.163.916a5.2 5.2 0 0 1-.046 1.012 5.38 5.38 0 0 1-.23.958 5.49 5.49 0 0 1-.41.88 5.547 5.547 0 0 1-.578.779 5.567 5.567 0 0 1-.73.655 5.556 5.556 0 0 1-.863.51 5.524 5.524 0 0 1-.977.344 5.47 5.47 0 0 1-1.07.163 5.397 5.397 0 0 1-1.144-.05 5.31 5.31 0 0 1-1.087-.283 5.21 5.21 0 0 1-.99-.508 5.098 5.098 0 0 1-.851-.717 4.984 4.984 0 0 1-.674-.903 4.87 4.87 0 0 1-.46-1.056 4.757 4.757 0 0 1-.213-1.164 4.657 4.657 0 0 1 .067-1.218 4.572 4.572 0 0 1 .36-1.147c.168-.364.38-.71.636-1.026.257-.316.556-.602.888-.849.333-.247.698-.456 1.083-.62.386-.163.791-.28 1.205-.348a7.66 7.66 0 0 1 1.285-.073c.43.011.857.065 1.272.16.415.095.816.232 1.196.408.38.175.74.389 1.072.636a7.29 7.29 0 0 1 .914.845c.27.309.506.644.703.999.196.355.353.73.467 1.117.113.388.181.787.202 1.19.02.403-.006.808-.078 1.204a6.72 6.72 0 0 1-.334 1.18 6.838 6.838 0 0 1-.572 1.077 6.915 6.915 0 0 1-.791.941 6.948 6.948 0 0 1-.988.78 6.945 6.945 0 0 1-1.157.595 6.92 6.92 0 0 1-1.297.383 6.876 6.876 0 0 1-1.406.138 6.816 6.816 0 0 1-1.474-.143 6.744 6.744 0 0 1-1.37-.43 6.657 6.657 0 0 1-1.226-.703 6.556 6.556 0 0 1-1.038-.951 6.444 6.444 0 0 1-.808-1.174 6.323 6.323 0 0 1-.534-1.365 6.196 6.196 0 0 1-.22-1.52 6.068 6.068 0 0 1 .116-1.625 5.942 5.942 0 0 1 .45-1.484 5.82 5.82 0 0 1 .774-1.305 5.7 5.7 0 0 1 1.078-1.1 5.587 5.587 0 0 1 1.357-.87c.49-.228 1.006-.394 1.534-.493a7.956 7.956 0 0 1 1.661-.101c.547.024 1.085.1 1.61.228.523.128 1.03.308 1.51.538.478.23.928.506 1.344.826.414.319.79.682 1.121 1.083a8.61 8.61 0 0 1 .855 1.318c.232.476.41.977.532 1.496.122.519.186 1.055.188 1.596.003.54-.058 1.082-.18 1.615a8.74 8.74 0 0 1-.483 1.526 8.814 8.814 0 0 1-.775 1.39 8.844 8.844 0 0 1-1.046 1.22 8.832 8.832 0 0 1-1.29 1.02 8.783 8.783 0 0 1-1.505.795 8.703 8.703 0 0 1-1.685.543 8.594 8.594 0 0 1-1.828.264 8.46 8.46 0 0 1-1.93-.094 8.305 8.305 0 0 1-1.84-.484 8.13 8.13 0 0 1-1.683-.857 7.94 7.94 0 0 1-1.445-1.21 7.735 7.735 0 0 1-1.12-1.53 7.52 7.52 0 0 1-.698-1.815 7.302 7.302 0 0 1-.23-2.051 7.086 7.086 0 0 1 .262-1.97 6.872 6.872 0 0 1 .732-1.789 6.665 6.665 0 0 1 1.178-1.538 6.464 6.464 0 0 1 1.596-1.22 6.272 6.272 0 0 1 1.972-.753 6.09 6.09 0 0 1 2.103-.067z" fill="#336791"/></svg>
+        PostgreSQL
+      </span>
+
+      <span class="tool-badge">
+        <!-- MongoDB -->
+        <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0 1 11.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 0 0 3.639-8.464c.01-.814-.103-1.662-.197-2.218z" fill="#47A248"/></svg>
+        MongoDB
+      </span>
+
+      <span class="tool-badge">
+        <!-- Docker -->
+        <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M13.983 11.078h2.119a.186.186 0 0 0 .186-.185V9.006a.186.186 0 0 0-.186-.186h-2.119a.185.185 0 0 0-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 0 0 .186-.186V3.574a.186.186 0 0 0-.186-.185h-2.118a.185.185 0 0 0-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 0 0 .186-.186V6.29a.186.186 0 0 0-.186-.185h-2.118a.185.185 0 0 0-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 0 0 .184-.186V6.29a.185.185 0 0 0-.185-.185H8.1a.185.185 0 0 0-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 0 0 .185-.186V6.29a.185.185 0 0 0-.185-.185H5.136a.186.186 0 0 0-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 0 0 .186-.185V9.006a.186.186 0 0 0-.186-.186h-2.118a.185.185 0 0 0-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 0 0 .184-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.185.185 0 0 0-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 0 0 .185-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.186.186 0 0 0-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 0 0 .184-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.185.185 0 0 0-.185.185v1.888c0 .102.083.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 0 0-.75.748 11.376 11.376 0 0 0 .692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 0 0 3.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288z" fill="#2496ED"/></svg>
+        Docker
+      </span>
+
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="habilidades" class="section-collapsible collapsed">
+  <h2 class="section-title" onclick="toggleSection(this)">⚡ Habilidades</h2>
+  <div class="section-body">
+  <div class="card">
+    <div class="skills-grid">
+      <span class="skill-pill">🧪 QA Testing Web & Mobile</span>
+      <span class="skill-pill">📋 Diseño de Casos de Prueba</span>
+      <span class="skill-pill">🐛 Reporte y Gestión de Bugs</span>
+      <span class="skill-pill">🔁 Testing E2E</span>
+      <span class="skill-pill">🔌 Testing de APIs REST</span>
+      <span class="skill-pill">⚙️ Pruebas de Rendimiento</span>
+      <span class="skill-pill">💥 Pruebas de Estrés</span>
+      <span class="skill-pill">♿ Testing de Accesibilidad</span>
+      <span class="skill-pill">🔀 Pruebas de Compatibilidad</span>
+      <span class="skill-pill">🗄️ SQL / Transact-SQL</span>
+      <span class="skill-pill">🐍 Python</span>
+      <span class="skill-pill">🌐 Django</span>
+      <span class="skill-pill">🏢 Sistemas ERP (Softland)</span>
+      <span class="skill-pill">📊 Análisis de Datos</span>
+      <span class="skill-pill">📁 Diccionario de Datos</span>
+      <span class="skill-pill">📈 Elaboración de Informes</span>
+      <span class="skill-pill">🔐 Ciberseguridad</span>
+      <span class="skill-pill">🛡️ Análisis Forense Digital</span>
+      <span class="skill-pill">⚔️ Cyber Kill Chain</span>
+      <span class="skill-pill">🦠 Análisis de Malware</span>
+      <span class="skill-pill">🏰 Zero Trust</span>
+      <span class="skill-pill">🔍 IDS/IPS (Suricata)</span>
+      <span class="skill-pill">🌐 Segmentación de Redes (VLANs/DMZ)</span>
+      <span class="skill-pill">🖥️ Hardening de Endpoints</span>
+      <span class="skill-pill">🐧 Kali Linux</span>
+      <span class="skill-pill">🎯 Orientación a la Experiencia del Usuario</span>
+      <span class="skill-pill">🧠 Capacidad de Análisis</span>
+      <span class="skill-pill">🔍 Resolución de Problemas</span>
+      <span class="skill-pill">🤝 Trabajo en Equipo</span>
+      <span class="skill-pill">🌐 Inglés B2</span>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- CERTIFICACIONES -->
+<section id="certificaciones" class="section-collapsible collapsed">
+  <h2 class="section-title" onclick="toggleSection(this)">🏅 Certificaciones</h2>
+  <div class="section-body">
+  <div class="cert-grid">
+
+    <!-- OPEN ENGLISH - MÁS RECIENTE -->
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="opene.png" alt="Open English" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Certificate of Proficiency — Level 8 (B2)</h3>
+          <div class="meta">Open English · jun. 2026</div>
+          <div class="cert-badges"><span class="badge">B2 Upper Intermediate</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Certificación equivalente al nivel B2 según el CEFR. Valida competencias avanzadas en comprensión, lectura y expresión oral/escrita para entornos profesionales internacionales.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/1MJt8BK66bZKlju2Pi7YlSUlIT3GULmjB/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+    </div>
+
+    <!-- SOFTLAND -->
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="i.png" alt="Softland" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Circuito Compras, Importación y Boleta Aduanera</h3>
+          <div class="meta">Softland Argentina · may. 2026</div>
+          <div class="cert-badges"><span class="badge">ERP</span><span class="badge">Comercio Exterior</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Dominio del circuito completo de compras internacionales en Softland ERP, incluyendo importación y gestión de boleta aduanera. Clave para testing E2E con visión de negocio real.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/1NXY_Q5_XHbkiJxBziaxlDSvOsYlMQdA6/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+    </div>
+
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="i.png" alt="Softland" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Circuito de Facturación</h3>
+          <div class="meta">Softland Argentina · 2026</div>
+          <div class="cert-badges"><span class="badge">ERP</span><span class="badge">Finanzas</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Módulo de facturación del ERP Softland, permitiendo diseñar estrategias de prueba robustas y validar que las reglas de negocio contables se cumplan sin fisuras.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/1yUf-7RannBjs-v6-HUmvCoV7Rumkw12S/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+    </div>
+
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="i.png" alt="Softland" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Transact SQL para Consultas y Reportes</h3>
+          <div class="meta">Softland Argentina · 2026</div>
+          <div class="cert-badges"><span class="badge">T-SQL</span><span class="badge">Business Intelligence</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">T-SQL aplicado a Softland para optimizar gestión de datos, automatizar reportes y extraer información estratégica para análisis.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/1e8o8uEfjVWJgjFWIDT7Dfmo8SL_wkeAq/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+    </div>
+
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="i.png" alt="Softland" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Circuito de Compras</h3>
+          <div class="meta">Softland Argentina · may. 2026</div>
+          <div class="cert-badges"><span class="badge">ERP</span><span class="badge">Procurement</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Flujo E2E de abastecimiento en Softland. Permite diseñar estrategias de prueba holísticas y validar trazabilidad desde la requisición hasta la recepción.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/1gmioLrs4ea9m5lMpCe-w_hJEn40MQYQq/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+    </div>
+
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="i.png" alt="Softland" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Administración de Proveedores</h3>
+          <div class="meta">Softland Argentina · may. 2026</div>
+          <div class="cert-badges"><span class="badge">ERP</span><span class="badge">Vendor Management</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Gestión, control y configuración de flujos comerciales con terceros en el ERP. Clave para auditar procesos de compra y asegurar trazabilidad operativa en la cadena de suministro.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/174dgnsSpmVKOFkhAXLpb8nWYMl5PVKtv/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+    </div>
+
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="i.png" alt="Softland" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Relaciones entre Objetos</h3>
+          <div class="meta">Softland Argentina · may. 2026</div>
+          <div class="cert-badges"><span class="badge">Arquitectura</span><span class="badge">Modelado de datos</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Competencias técnicas en estructuración de datos, modelado de software, lógica de programación y optimización de flujos sistémicos.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/1Evrq3-pqjwteys9SfRO2b84kWVmKt1KG/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+    </div>
+
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="i.png" alt="Softland" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Conciliación Bancaria</h3>
+          <div class="meta">Softland Argentina · may. 2026</div>
+          <div class="cert-badges"><span class="badge">Finanzas</span><span class="badge">Análisis de datos</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Gestión y conciliación bancaria en Softland ERP, permitiendo validar la integridad de datos financieros dentro del sistema.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/1XntScx2K_pyOVSSH7Y22qdUPddSjmFDU/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+    </div>
+
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="i.png" alt="Softland" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Administración de Clientes</h3>
+          <div class="meta">Softland Argentina · 2026</div>
+          <div class="cert-badges"><span class="badge">ERP</span><span class="badge">CRM</span><span class="badge">Softland</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Certificación en el módulo de Administración de Clientes del ERP Softland, abarcando gestión de cuentas, seguimiento de clientes y procesos comerciales dentro del sistema.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/1tEE3FNEniNak9iWRvJW68bG1zk8pHLuz/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+    </div>
+
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="i.png" alt="Softland" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>SGP, Sarextranet y Robot de Pruebas</h3>
+          <div class="meta">Softland Argentina · 2026</div>
+          <div class="cert-badges"><span class="badge">SGP</span><span class="badge">Sarextranet</span><span class="badge">QA</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Certificación en herramientas internas de Softland: SGP (Sistema de Gestión de Proyectos), Sarextranet y Robot de Pruebas para automatización y control de calidad en el entorno ERP.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/1efq_JAjQcOGta5x8DAiTSdfZFS61Wi8j/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+    </div>
+
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="i.png" alt="Softland" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Diccionario de Datos</h3>
+          <div class="meta">Softland Argentina · 2026</div>
+          <div class="cert-badges"><span class="badge">SQL</span><span class="badge">Base de Datos</span><span class="badge">Softland</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Certificación en el manejo del Diccionario de Datos del sistema Softland, incluyendo estructura de tablas, relaciones entre entidades y consultas avanzadas para análisis y soporte del ERP.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/1sFxmKvu6EGgP2-9mop4PgoN8rbO6EUM6/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+    </div>
+
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="i.png" alt="Softland" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Zendesk</h3>
+          <div class="meta">Zendesk · 2026</div>
+          <div class="cert-badges"><span class="badge">Soporte</span><span class="badge">CRM</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Configuración, gestión y optimización de Zendesk: centralizar canales de comunicación, estructurar flujos de soporte y mejorar eficiencia en resolución de incidencias.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/1SFTZr_GT83zsw4-DdUDRBLl-mm7t65C3/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+    </div>
+
+    <!-- CIBERSEGURIDAD -->
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="coderhouse.jpg" alt="CoderHouse" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Ciberseguridad</h3>
+          <div class="meta">CoderHouse · 2026</div>
+          <div class="cert-badges"><span class="badge">Ciberseguridad</span><span class="badge">Seguridad Informática</span><span class="badge">🏆 Mejor Proyecto</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Certificación en fundamentos de ciberseguridad, abarcando seguridad informática, protección de datos, gestión de riesgos y buenas prácticas en entornos digitales.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/1mX9lwSI7TSerm_W4aKZa-URP7eu8d2t1/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+    </div>
+
+    <!-- TELECOM -->
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="t.jpg" alt="Telecom" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Aprobación Testing QA</h3>
+          <div class="meta">EducaciónIT · Telecom · 2024</div>
+          <div class="cert-badges"><span class="badge">QA</span><span class="badge">Testing</span><span class="badge">Manual</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Aprobación del curso de Testing QA en EducaciónIT (Academia Digitalers de Telecom), con enfoque en pruebas manuales, casos de prueba, gestión de defectos y metodologías ágiles aplicadas al control de calidad de software.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/1BmUjskxJgeAaxO9ZNbTBA4mtgezc1rsj/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+    </div>
+
+    <!-- NOCOUNTRY -->
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="nocountry.jpg" alt="NoCountry" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Certificado de Participación</h3>
+          <div class="meta">NoCountry · 2024</div>
+          <div class="cert-badges"><span class="badge">QA</span><span class="badge">Trabajo en equipo</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Certificado de participación en simulación laboral colaborativa con NoCountry, aplicando habilidades de QA, comunicación y trabajo en equipo en un entorno de proyecto real.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/11dnR-MY15TYOYLrutZ3OX5Y_q0nWcWbE/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+    </div>
+
+    <!-- PYTHON -->
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="coderhouse.jpg" alt="CoderHouse" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Python</h3>
+          <div class="meta">CoderHouse · jun. 2024</div>
+          <div class="cert-badges"><span class="badge">Python</span><span class="badge">Django</span><span class="badge">SQLite</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Curso de Python con proyecto final Zona Arcade — plataforma web gamer con autenticación, roles y CRUD de productos en Django.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/19Jv15O7FBOvCtk6ptgrlbocl9doIRMUb/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+      <a class="cert-link" href="https://github.com/Styff-Castro/Castro-Styfferson-57810" target="_blank" onclick="event.stopPropagation()">🔗 Ver proyecto</a>
+    </div>
+
+    <!-- TESTER QA MANUAL -->
+    <div class="card cert-card">
+      <span class="cert-toggle">▼</span>
+      <div class="cert-header">
+        <span class="cert-icon"><img src="coderhouse.jpg" alt="CoderHouse" style="border-radius:6px;width:40px;height:40px;object-fit:cover"></span>
+        <div>
+          <h3>Tester QA Manual</h3>
+          <div class="meta">CoderHouse · dic. 2023</div>
+          <div class="cert-badges"><span class="badge">QA</span><span class="badge">Testing Manual</span><span class="badge">Top 10</span></div>
+        </div>
+      </div>
+      <div class="cert-desc">Curso completo de testing manual — Top 10 de la cohorte. Casos de prueba, análisis de backend, bug reporting, Postman y performance con Lighthouse.</div>
+      <a class="cert-link" href="https://drive.google.com/file/d/1Vn4v3CluBlWoxW47oLEbCmgGz3-dH6ux/view?usp=drive_link" target="_blank" onclick="event.stopPropagation()">📄 Ver certificado</a>
+      <a class="cert-link" href="https://github.com/Styff-Castro/Proyecto-Final-Tester-QA-Manual" target="_blank" onclick="event.stopPropagation()">🔗 Ver proyecto</a>
+    </div>
+
+  </div>
+  </div>
+</section>
+
+<!-- REDES SOCIALES -->
+<section id="redes">
+  <h2 class="section-title">🌐 Redes Sociales</h2>
+  <div class="social-grid">
+    <a href="https://github.com/Styff-Castro" target="_blank" class="social-card">
+      <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+      GitHub
+    </a>
+    <a href="https://www.linkedin.com/in/styff-castro/" target="_blank" class="social-card">
+      <svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a href="mailto:scastroh7@gmail.com" class="social-card">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L12 9.548l8.073-6.055C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335"/></svg>
+      Gmail
+    </a>
+
+  </div>
+  </div>
+</section>
+
+<footer>
+  <div style="display:flex;justify-content:center;margin-bottom:1.2rem;">
+    <img src="X.jpg" alt="Styfferson Castro Hernández" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--accent2);box-shadow:0 0 14px rgba(82,176,67,0.5);">
+  </div>
+  <p>© 2026 Styfferson Castro Hernández · Hecho con 💚</p>
+</footer>
+
+</body>
+</html>
